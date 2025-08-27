@@ -1,10 +1,13 @@
-from django.contrib.auth.models import Group
 from django.core.exceptions import PermissionDenied
 
 
 def is_moderator(user):
     """Проверяет, является ли пользователь модератором"""
-    return user.groups.filter(name='moderators').exists() if user.is_authenticated else False
+    return (
+        user.groups.filter(name="moderators").exists()
+        if user.is_authenticated
+        else False
+    )
 
 
 def is_owner(user, obj):

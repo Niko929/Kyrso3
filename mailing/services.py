@@ -22,16 +22,14 @@ def send_mailing(mailing):
 
             MailingAttempt.objects.create(
                 mailing=mailing,
-                status='success',
-                server_response='Email sent successfully'
+                status="success",
+                server_response="Email sent successfully",
             )
             success_count += 1
 
         except Exception as e:
             MailingAttempt.objects.create(
-                mailing=mailing,
-                status='failure',
-                server_response=str(e)
+                mailing=mailing, status="failure", server_response=str(e)
             )
 
     return success_count, total_count
